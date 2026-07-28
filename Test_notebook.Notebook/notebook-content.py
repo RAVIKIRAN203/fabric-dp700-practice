@@ -94,3 +94,35 @@ df2.show()
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# PARAMETERS CELL ********************
+
+holiday_year = "2026"
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+print(f"Filtering holidays for year: {holiday_year}")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }

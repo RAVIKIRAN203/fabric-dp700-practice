@@ -1,0 +1,29 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "Df_region_budget",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "RegionBudget": {
+      "queryId": "5010a338-7526-47b0-b367-4c9ebea96320",
+      "queryName": "RegionBudget",
+      "loadEnabled": false
+    },
+    "RegionBudget_DataDestination": {
+      "queryId": "37d9898e-fbda-4c72-81a8-f9b2f38a82c1",
+      "queryName": "RegionBudget_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"c00069a3-3a6f-4f84-a08e-374796b747a6\",\"DatasourceId\":\"349d5084-9388-4f48-9c14-19e1658f860b\"}"
+    }
+  ]
+}

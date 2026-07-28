@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "Df_region_budget"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5e7999bf-e2a1-af0c-430f-dd2c80127596"
+  }
+}

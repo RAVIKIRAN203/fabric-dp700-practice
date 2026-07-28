@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Pl_holiday_orchestration"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7b1f9f3f-3d2e-8eee-4464-a13d656aa072"
+  }
+}
