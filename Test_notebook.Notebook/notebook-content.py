@@ -33,3 +33,64 @@ print("Hello fabric")
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# CELL ********************
+
+data = [ 
+    ("New Years day" , "2026-01-01"),
+    ("Republic day" , "2026-01-26"),
+    ("Independence day","2026-08-15")
+]
+
+columns = ["HolidayName" , "HolidayDate"]
+
+df = spark.createDataFrame(data,columns)
+df.write.format("delta").mode("overwrite").saveAsTable("PublicHolidays")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+display(spark.sql("SELECT * FROM PublicHolidays"))
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+data2 = [
+    ("Alice",95000),
+    ("Bob",87000),
+    ("Carol",102000)
+]
+columns2 = ["EmployeeName","Salary"]
+
+df2 = spark.createDataFrame(data2,columns2)
+df2.write.format("delta").mode("overwrite").saveAsTable("Salaries")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+df2.show()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
