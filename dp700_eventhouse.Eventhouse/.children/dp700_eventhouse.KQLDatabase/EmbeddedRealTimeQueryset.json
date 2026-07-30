@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "2c74a296-e86c-495c-ae8f-7c1f9a60cc5e",
+        "clusterUri": "https://trd-vywgys2kptyq6bzrys.z3.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "dd85d8cc-2f35-4f0f-af11-3897794ed0ef"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "64831c2b-855c-4ab6-b368-f3573541095a",
+        "content": "//***********************************************************************************************************\n// Here are two articles to help you get started with KQL:\n// KQL reference guide - https://aka.ms/KQLguide\n// SQL - KQL conversions - https://aka.ms/sqlcheatsheet\n//***********************************************************************************************************\n\n// Use \"take\" to view a sample number of records in the table and check the data.\nbicycles_raw\n| take 100\n\n// See how many records are in the table.\nbicycles_raw\n| count\n\n// This query returns the number of ingestions per hour in the given table.\nbicycles_raw\n| summarize IngestionCount = count() by bin(ingestion_time(), 1h)\n\n// Average by neighbourhood\n\nbicycles_raw\n| summarize AvgBikes = sum(No_Bikes) / count() by Neighbourhood\n\nbicycles_raw\n| summarize AvgBikes = avg(No_Bikes) by Neighbourhood\n\n// Filtering \n\nbicycles_raw\n| where Neighbourhood == 'Old Ford' and  No_Bikes <5\n\n\nbicycles_raw\n| where ingestion_time() <=ago(5m)\n\nbicycles_raw\n| where ingestion_time()  >= ago(5m)\n\n// Project for select \n\nbicycles_raw\n| where ingestion_time() >= ago(5m)\n| project  BikepointID ,Neighbourhood,No_Bikes\n\n\n// filtering by time and  aggregation columns and sorting \n\nbicycles_raw\n| where ingestion_time()  >= ago(10m)\n| summarize  Avg_bikes = avg(No_Bikes) by Neighbourhood\n| where Avg_bikes  < 10\n| sort by Avg_bikes asc \n",
+        "title": "KQL_Query",
+        "dataSourceId": "2c74a296-e86c-495c-ae8f-7c1f9a60cc5e"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}

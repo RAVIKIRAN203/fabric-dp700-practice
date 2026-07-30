@@ -119,6 +119,22 @@ print(f"Filtering holidays for year: {holiday_year}")
 
 # CELL ********************
 
+try:
+    # this dataframe is not there 
+    df3.show()
+except Exception as e:
+    mssparkutils.notebook.exit(f"Failed: {str(e)}")
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
 
 # METADATA ********************
 

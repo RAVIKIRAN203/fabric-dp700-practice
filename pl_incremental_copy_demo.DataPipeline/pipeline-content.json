@@ -132,7 +132,7 @@
         },
         "policy": {
           "timeout": "0.12:00:00",
-          "retry": 0,
+          "retry": 2,
           "retryIntervalInSeconds": 30,
           "secureInput": false,
           "secureOutput": false
@@ -184,6 +184,71 @@
         "dependsOn": [
           {
             "activity": "CopyIncrementalSales",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Fail",
+        "typeProperties": {
+          "message": "\"Incremental copy failed after retries - check watermark table \"",
+          "errorCode": "IncrementalCopyFailure"
+        },
+        "name": "Fail1",
+        "dependsOn": [
+          {
+            "activity": "CopyIncrementalSales",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "8e69bdd2-613c-8ef4-4e67-1e2b81d8ef2e",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 90,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "RunTestNotebook",
+        "dependsOn": []
+      },
+      {
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": {
+            "value": "@startsWith(activity('RunTestNotebook').output.result.exitValue,'Failed')",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "type": "Fail",
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Notebook reported failure: ',\nactivity('RunTestNotebook').output.result.exitValue)",
+                  "type": "Expression"
+                },
+                "errorCode": "NotebookFailMsg"
+              },
+              "name": "Fail_1",
+              "dependsOn": []
+            }
+          ],
+          "ifFalseActivities": []
+        },
+        "name": "If Condition1",
+        "dependsOn": [
+          {
+            "activity": "RunTestNotebook",
             "dependencyConditions": [
               "Succeeded"
             ]
